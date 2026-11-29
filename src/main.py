@@ -34,7 +34,7 @@ def main(argv):
     schema = fetchLatestSchema(root_dir)
 
     # Read the narrative
-    with open(root_dir / "narratives" / "coffee_shop.json", "r") as f:
+    with open(root_dir / "narratives" / "coffee_shop_reason_placed.json", "r") as f:
         arthaIR = json.loads(f.read())
 
     # Synthesize the implementation and generate the output

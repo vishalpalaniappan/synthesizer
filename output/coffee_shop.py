@@ -25,6 +25,8 @@ def visitShop():
         terminal_display(message='User chose to checkout cart.')
         checkoutCart()
     user_chose_remove = equals(value1=user_choice, value2='r')
+    terminal_display(message='Reason about world state for remove_from_end_of_list and property length\n')
+    terminal_display(message='Reason about world state for remove_from_end_of_list and property length\n')
     if user_chose_remove:
         terminal_display(message='User chose to remove item from cart.')
         remove_from_end_of_list(list=shopping_cart)
