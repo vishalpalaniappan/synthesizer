@@ -3,7 +3,7 @@ import sys
 import json
 import requests
 from pathlib import Path
-from Synthesizer import Synthesizer
+from src.Synthesizer import Synthesizer
 
 def fetchLatestSchema(root_dir):
     '''
@@ -30,12 +30,18 @@ def main(argv):
     '''
     root_dir = Path(__file__).resolve().parent.parent
 
+    file_path = Path(sys.argv[1])
+
+    # Try to read the narrative in artha IR form
+    try:
+        with open(file_path, "r") as f:
+            arthaIR = json.loads(f.read())
+    except Exception as exc:
+        print(f"Could not read {file_path}.")
+        return False
+
     # Fetch the latest schema
     schema = fetchLatestSchema(root_dir)
-
-    # Read the narrative
-    with open(root_dir / "narratives" / "testing_if_else.json", "r") as f:
-        arthaIR = json.loads(f.read())
 
     # Synthesize the implementation and generate the output
     synthesizer = Synthesizer(arthaIR, schema)

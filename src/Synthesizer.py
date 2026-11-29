@@ -2,9 +2,9 @@ import ast
 import jsonata
 from pathlib import Path
 import shutil
-from helper import get_primitive_schema
-from helper import generateEntryBlock
-from helper import exec
+from src.helper import get_primitive_schema
+from src.helper import generateEntryBlock
+from src.helper import exec
 
 class Synthesizer:
 
@@ -100,7 +100,9 @@ class Synthesizer:
             orelse=[]
         )
         self.visit(synthesizedIfNode.body, ifNode["body"])
-        self.visit(synthesizedIfNode.orelse, ifNode["else"])
+
+        if "else" in ifNode:
+            self.visit(synthesizedIfNode.orelse, ifNode["else"])
 
         return synthesizedIfNode
 
