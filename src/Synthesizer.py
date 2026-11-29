@@ -100,7 +100,9 @@ class Synthesizer:
             orelse=[]
         )
         self.visit(synthesizedIfNode.body, ifNode["body"])
-        astBody.append(synthesizedIfNode)
+        self.visit(synthesizedIfNode.orelse, ifNode["else"])
+
+        return synthesizedIfNode
 
     def synthesizeCall(self, name, node):
         '''
@@ -166,7 +168,8 @@ class Synthesizer:
             elif node["name"] == "invoke":
                 astBody.append(self.synthesizeCall(node["behaviorName"], node))
             elif node["name"] == "if":
-                self.synthesizeIf(ifNode = node, astBody = astBody)
+                ifNode = self.synthesizeIf(ifNode = node, astBody = astBody)
+                astBody.append(ifNode)
             else:
                 schema = get_primitive_schema(primitiveName = node["name"], schema = self.schema)
                 type = schema["properties"]["primitiveType"]["const"]
