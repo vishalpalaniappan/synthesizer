@@ -1,0 +1,133 @@
+{
+    "$schema": "https://vishalpalaniappan.github.io/artha-primitives/img/artha.schema.json",
+    "metadata": "Meaning of testing if else.",
+    "initialBehavior": "testing_if_else",
+    "narrative": [
+        {
+            "name": "behavior",
+            "behaviorName": "testing_if_else",
+            "attributes": [],
+            "body": [
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "\nEnter a or b."
+                        }
+                    ]
+                },
+                {
+                    "name": "terminal_input",
+                    "alias": {
+                        "aliasName": "term_input",
+                        "aliasStructuralType": "string"
+                    },
+                    "args": []
+                },
+                {
+                    "name": "equals",
+                    "alias": {
+                        "aliasName": "isValidInput",
+                        "aliasStructuralType": "boolean"
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "term_input"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "const",
+                            "value": "a"
+                        }
+                    ]
+                },
+                {
+                    "name": "if",
+                    "args": [
+                        {
+                            "argName": "condition",
+                            "argType": "name",
+                            "value": "isValidInput"
+                        }
+                    ],
+                    "body": [
+                        {
+                            "name": "terminal_display",
+                            "args": [
+                                {
+                                    "argName": "message",
+                                    "argType": "const",
+                                    "value": "You entered a. Goodbye."
+                                }
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "name": "equals",
+                            "alias": {
+                                "aliasName": "isValidInput",
+                                "aliasStructuralType": "boolean"
+                            },
+                            "args": [
+                                {
+                                    "argName": "value1",
+                                    "argType": "name",
+                                    "value": "term_input"
+                                },
+                                {
+                                    "argName": "value2",
+                                    "argType": "const",
+                                    "value": "b"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "if",
+                            "args": [
+                                {
+                                    "argName": "condition",
+                                    "argType": "name",
+                                    "value": "isValidInput"
+                                }
+                            ],
+                            "body": [
+                                {
+                                    "name": "terminal_display",
+                                    "args": [
+                                        {
+                                            "argName": "message",
+                                            "argType": "const",
+                                            "value": "You entered b. Goodbye."
+                                        }
+                                    ]
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "name": "terminal_display",
+                                    "args": [
+                                        {
+                                            "argName": "message",
+                                            "argType": "const",
+                                            "value": "You did not enter a or b, please try again."
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "invoke",
+                                    "args": [],
+                                    "behaviorName": "testing_if_else"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
